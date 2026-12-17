@@ -102,6 +102,34 @@ config push
 ## Cross-platform notes
 A single repository can be used across macOS and Ubuntu as long as the tracked file paths match what each application expects. We can create new branch for different OS.
 
+## Frogmouth theme
+Frogmouth 0.9.2 (Markdown viewer) has no theme option. The wrapper `frogmouth-tn` gives it the Tokyo Night look of herdr, Ghostty and LazyVim. The files are in `~/.config/textualize/frogmouth/`:
+
+- `theme.toml`: the colours. Edit only this file to change the theme.
+- `frogmouth-tn`: the wrapper script. It reads `theme.toml` at each start.
+- `configuration.json`: the normal Frogmouth settings.
+
+The wrapper needs `uv`. At the first start, uv gets frogmouth 0.9.2 and textual 0.43.2 from PyPI into its cache.
+
+On a new system, add this alias to `~/.bashrc`, because `.bashrc` is not in this repository:
+```bash
+alias frogmouth-tn="$HOME/.config/textualize/frogmouth/frogmouth-tn"
+```
+
+Use it:
+```bash
+frogmouth-tn README.md
+```
+
+Edit `theme.toml`:
+
+- `[palette]`: the colours with a name. A value in the other sections is a palette name or a `"#rrggbb"` colour.
+- `[ui]`: the colours of the interface. Keep `accent` and `secondary` dark, because they are backgrounds behind white text.
+- `[transparency]`: the backgrounds that the wrapper changes to the terminal default background, so that the Ghostty opacity and blur show through. Use `[]` for a solid background.
+- `[code]`: the syntax colours of the code blocks.
+
+Start `frogmouth-tn` again after a change. If a value is not correct, the wrapper stops and names the value.
+
 ## Installation packages
 Installation for linux:
 1. Herdr
@@ -114,3 +142,4 @@ Installation for linux:
 	- fd	
 6. Agent-browser
 7. Herdr skill
+8. uv (for the Frogmouth wrapper)

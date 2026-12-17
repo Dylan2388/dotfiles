@@ -1,0 +1,69 @@
+# Theme for frogmouth-tn (~/.local/bin/frogmouth-tn).
+# Tokyo Night (night), the same theme as herdr, Ghostty and LazyVim.
+# A value is a "#rrggbb" colour or a name from [palette].
+# frogmouth-tn reads this file at each start. If the file is missing, it uses
+# the same values from the script.
+
+[palette]
+bg = "#1a1b26"
+bg_dark = "#16161e"
+bg_highlight = "#292e42"
+bg_code = "#1f2335"
+bg_visual = "#283457"
+blue0 = "#3d59a1"
+fg = "#c0caf5"
+comment = "#565f89"
+blue = "#7aa2f7"
+cyan = "#7dcfff"
+magenta = "#bb9af7"
+orange = "#ff9e64"
+yellow = "#e0af68"
+green = "#9ece6a"
+teal = "#73daca"
+red = "#f7768e"
+
+# Textual colour system. "accent" and "secondary" are backgrounds behind
+# white text (footer keys, the selected line of the contents panel), so keep
+# them dark.
+[ui]
+primary = "blue"
+secondary = "bg_visual"
+accent = "blue0"
+warning = "yellow"
+error = "red"
+success = "green"
+background = "bg"
+surface = "bg_dark"
+panel = "bg_highlight"
+text = "fg"
+
+# frogmouth-tn draws these backgrounds as the terminal default background, so
+# that the Ghostty opacity and blur show through. Use [] for a solid
+# background.
+[transparency]
+backgrounds = ["bg", "bg_dark"]
+
+# Syntax colours of the code blocks. Use a background that is not in
+# [transparency], so that a code block stays visible.
+[code]
+background = "bg_code"
+highlight = "bg_highlight"
+text = "fg"
+comment = "italic comment"
+keyword = "magenta"
+constant = "orange"
+builtin = "cyan"
+function = "blue"
+class = "yellow"
+variable = "fg"
+attribute = "teal"
+tag = "red"
+string = "green"
+number = "orange"
+operator = "cyan"
+punctuation = "fg"
+heading = "bold blue"
+subheading = "bold magenta"
+inserted = "green"
+deleted = "red"
+error = "red"
